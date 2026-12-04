@@ -52,7 +52,7 @@ async function loadStock() {
       companyName + " (" + symbol + "): $" + currentPrice.toFixed(2);
 
     document.getElementById("feedback").textContent =
-      "Live price loaded✔";
+      "Live price loaded";
 
   } catch (err) {
     console.error("loadStock error:", err);
