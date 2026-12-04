@@ -20,28 +20,36 @@ async function loadStock() {
     if (!symbol) {
       alert("Type a stock symbol like AAPL");
       return;
-    } 
+    }
 
     const url =
       "https://finnhub.io/api/v1/quote?symbol=" +
       symbol +
       "&token=" +
       API_KEY;
-
     const res = await fetch(url);
     const data = await res.json();
 
-    // Finnhub: c = current price
+    const profileUrl =
+      "https://finnhub.io/api/v1/stock/profile2?symbol=" +
+      symbol +
+      "&token=" +
+      API_KEY;
+    const res2 = await fetch(profileUrl);
+    const data2 = await res2.json();
+
     if (!data || typeof data.c !== "number" || data.c === 0) {
       alert("No live price returned. Check symbol or API key.");
-      return;7
+      return;
     }
 
     currentSymbol = symbol;
     currentPrice = data.c;
 
+    const companyName = data2.name || symbol;
+
     document.getElementById("price").textContent =
-      "Price: $" + currentPrice.toFixed(2);
+      companyName + " (" + symbol + "): $" + currentPrice.toFixed(2);
 
     document.getElementById("feedback").textContent =
       "Live price loaded✔";
