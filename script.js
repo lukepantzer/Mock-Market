@@ -8,6 +8,7 @@ let portfolio = {};
 // {
 //   AAPL: { shares: 2, totalCost: 350 }
 // }
+let username = prompt("Enter Username:") || "guest";
 let currentSymbol = null;
 let currentPrice = null;
 
