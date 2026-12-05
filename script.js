@@ -170,6 +170,15 @@ const questions = [
     correct: 0,
     reward: 750 },
   {
+    q: "When is the best time to buy a stock?",
+    options:  [
+      "When it's at it's peak and going up",
+      "When it's flat and barely doing anything",
+      "When it's low and at a dip"
+    ],
+    correct: 2,
+    reward: 750 },
+  {
       q: "What does owning a stock mean?",
     options: [
       "You own part of a company",
