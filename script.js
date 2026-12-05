@@ -158,7 +158,7 @@ const questions = [
       "10:45 am to 530 pm",
       "11:00 am to 330 pm"
     ],
-    corrct: 0,
+    correct: 0,
     reward: 750 },
   {
     q: "What does a bull market mean?",
